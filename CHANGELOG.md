@@ -1,5 +1,39 @@
 # Changelog
 
+## [0.8.0](https://github.com/x2od/prettier-config/compare/v0.7.0...v0.8.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* **prettier-plugin-apex:** `prettier-plugin-apex` 3.0.0 changes the layout of Apex code to match Prettier core, so most Apex codebases will see formatting changes the next time Prettier runs, and no option keeps the 2.x layout.
+
+### ✨ Features
+
+* **json:** Widen printWidth for release configuration files ([#120](https://github.com/x2od/prettier-config/issues/120)) ([55aed55](https://github.com/x2od/prettier-config/commit/55aed55938eff1498b42666bc955b63dccf550c4))
+
+
+### ✅ Tests
+
+* **apex:** Add format samples for prettier-plugin-apex 3.0.0 ([#133](https://github.com/x2od/prettier-config/issues/133)) ([999c19c](https://github.com/x2od/prettier-config/commit/999c19c6e1797be1f4e89323b33c751575d5c78c))
+
+
+### 🔧 Miscellaneous Chores
+
+* **config:** Migrate Renovate config ([#126](https://github.com/x2od/prettier-config/issues/126)) ([2881bdd](https://github.com/x2od/prettier-config/commit/2881bdd0ae7964ac2d7c6b37b043a44ba6aa19d7))
+
+
+### 📦 Build System
+
+* **deps:** Bump axios from 1.20.0 to 1.23.0 ([#132](https://github.com/x2od/prettier-config/issues/132)) ([5db194a](https://github.com/x2od/prettier-config/commit/5db194a7f6b7dea3a769e3075c23a9533d01f4e9))
+* **deps:** Bump follow-redirects from 1.16.1 to 1.16.2 ([#119](https://github.com/x2od/prettier-config/issues/119)) ([8f001d8](https://github.com/x2od/prettier-config/commit/8f001d837a0f48932b31f5648c1eac66fd27a3cd))
+* **deps:** Bump joi from 18.3.0 to 18.3.2 ([#123](https://github.com/x2od/prettier-config/issues/123)) ([fadb500](https://github.com/x2od/prettier-config/commit/fadb500d36fe44181ba821f2e52b872362c61422))
+* **deps:** Remove release-please devDependency ([#130](https://github.com/x2od/prettier-config/issues/130)) ([1e8d192](https://github.com/x2od/prettier-config/commit/1e8d192acf9d39bd87f9ab8c13d02684c0f32a82))
+* **lint-staged:** Update devDependency lint-staged from 17.6.0 to 17.7.1 ([#125](https://github.com/x2od/prettier-config/issues/125)) ([88803ca](https://github.com/x2od/prettier-config/commit/88803caa7a9e0c6db6c2757c07c0c7f7795117d1))
+* **prettier-plugin-apex:** Update dependency prettier-plugin-apex from 2.3.0 to 3.0.0 ([#131](https://github.com/x2od/prettier-config/issues/131)) ([b274d92](https://github.com/x2od/prettier-config/commit/b274d92d657ca6308890f4992af7dbd1b6a53e16))
+* **prettier:** Update devDependency prettier from 3.10.0 to 3.10.1 ([#124](https://github.com/x2od/prettier-config/issues/124)) ([2e8be26](https://github.com/x2od/prettier-config/commit/2e8be260b059c669e09724aa1eb7307325e3fac1))
+* **prettier:** Update devDependency prettier from 3.10.1 to 3.10.3 ([#127](https://github.com/x2od/prettier-config/issues/127)) ([6535a09](https://github.com/x2od/prettier-config/commit/6535a0903dc2422d49c1d2f4bba72a1194702e39))
+* **prettier:** Update devDependency prettier from 3.9.10 to 3.10.0 ([#121](https://github.com/x2od/prettier-config/issues/121)) ([740ddf7](https://github.com/x2od/prettier-config/commit/740ddf71a12994aa1eb0d21247c524894af1492c))
+
 ## [0.7.0](https://github.com/x2od/prettier-config/compare/v0.6.1...v0.7.0) (2026-10-29)
 
 
