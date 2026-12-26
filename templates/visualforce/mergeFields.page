@@ -1,0 +1,14 @@
+<apex:page controller="AccountController">
+<script>
+{!remoteCall};
+</script>
+<script>
+var recordId = '{!Account.Id}';
+{!$Action.Account.View}
+</script>
+<style>
+.header { color: {!headerColor}; }
+</style>
+<input type="button" value="Run" onclick="{!jsCall}" />
+<a href="#" onclick="go('{!Account.Id}');return false">Open</a>
+</apex:page>

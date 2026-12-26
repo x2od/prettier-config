@@ -5,6 +5,6 @@
 
 	<!-- Component Markup -->
 	<div style="border-left: 5px solid {!borderColor}; padding: 10px 15px; margin-bottom: 20px; background-color: #f3f2f1;">
-		<h2 style="margin: 0; font-family: sans-serif; color: #16325c">{!titleText}</h2>
+		<h2 style="margin: 0; font-family: sans-serif; color: #16325c;">{!titleText}</h2>
 	</div>
 </apex:component>

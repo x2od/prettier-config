@@ -10,11 +10,10 @@ permissions:
   pull-requests: write
   id-token: write
 
-# Ensure only one release-please run happens at a time; a newer run cancels
-# any run already in progress for the same ref.
+# Ensure only one release-please run happens at a time. A newer run waits for the
+# run in progress, so that it never interrupts a package upload.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 
 jobs:
   release-please:

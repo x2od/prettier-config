@@ -8,6 +8,8 @@
 npm install --save-dev @x2od/prettier-config
 ```
 
+This config needs Prettier 3.6.0 or later. With an older version, npm stops the install with `ERESOLVE`.
+
 ## Basic Usage
 
 Prettier supports multiple ways to reference this config in a project. Choose one:
@@ -43,6 +45,19 @@ import x2odPrettierConfig from '@x2od/prettier-config' with { type: 'json' };
 export default x2odPrettierConfig;
 ```
 
+### If Prettier cannot find the plugins
+
+With pnpm, or another install that does not hoist dependencies, Prettier can stop with `Cannot find package 'prettier-plugin-apex'`. Use the `resolved.mjs` entry instead. It is the same config, with each plugin resolved from this package.
+
+<!-- prettier-ignore -->
+```json
+{
+  "prettier": "@x2od/prettier-config/resolved.mjs"
+}
+```
+
+To extend it, import it without a type attribute: `import x2odPrettierConfig from '@x2od/prettier-config/resolved.mjs';`.
+
 ## Default Configuration
 
 This config includes sensible defaults optimized for Salesforce development and general web projects:
@@ -63,15 +78,16 @@ This config includes sensible defaults optimized for Salesforce development and 
 - `.{cmp,component,page,app,auradoc,design,evt,intf,tokens}` — Aura bundle files and Visualforce pages/components
   - Aura bundle files under `**/aura/**` use printWidth 80. Visualforce pages and components keep printWidth 180.
   - `.{auradoc,design,evt,intf,tokens}` also use whitespace-insensitive formatting, because these files never render as a page. Components, pages and apps keep Prettier's default whitespace handling, so inline text such as `Hello <b>{!name}</b>,` never gains a visible space.
+  - Visualforce pages and components keep the CSS, JavaScript, and event handlers inside them as written. Formatting them can split a merge field such as `{!remoteCall}`, which then stops working.
 - `.{cls,trigger}` — Apex classes and triggers (tabs; triggers use printWidth: 200)
 - `*.apex` — Anonymous Apex (tabs)
-- `*.xml` — XML, with PMD rulesets handled distinctly; Salesforce metadata (`*-meta.xml`) and manifests (`manifest/*.xml`, `package.xml`, `destructiveChanges*.xml`) use 4-space indentation to match Salesforce output
+- `*.xml` — XML; Salesforce metadata (`*-meta.xml`) and manifests (`manifest/*.xml`, `package.xml`, `destructiveChanges*.xml`) use 4-space indentation to match Salesforce output
 - `.{yml,yaml}` — YAML files. The override states the Prettier defaults explicitly, so YAML formatting does not change if the global options change: `bracketSpacing: true`, `endOfLine: "lf"`, `printWidth: 80`, `proseWrap: "preserve"`, `quoteProps: "as-needed"`, `semi: true`, `singleQuote: false`, `tabWidth: 2`, `useTabs: false`
 - `*.json` — JSON files (printWidth: 80)
-- `*.json5` — JSON5 files, formatted with the `jsonc` parser (printWidth: 80)
+- `*.json5` — JSON5 files, formatted with the `json5` parser (printWidth: 80)
 - `package.json` — `json-stringify` parser (printWidth: 80); fields are sorted by `prettier-plugin-pkg`
 - `*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}` — JavaScript and TypeScript use single quotes
-- `.prettierrc*` — Prettier config files (printWidth: 80)
+- `.prettierrc*` and `prettier.config.{js,cjs,mjs,ts}` — Prettier config files (printWidth: 80). JavaScript config files use the JavaScript quotes and tabs.
 - `*.md` — Markdown (spaces, not tabs)
 - `.html` — HTML files: `doc*` with custom attribute grouping; LWC templates with the `lwc` parser
 - `*.sh` — Shell scripts (spaces, `indent: 2`, via `prettier-plugin-sh`)
