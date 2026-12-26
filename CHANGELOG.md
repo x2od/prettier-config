@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.8.1](https://github.com/x2od/prettier-config/compare/v0.8.0...v0.8.1) (2026-12-26)
+
+
+### 🐛 Bug Fixes
+
+* **config:** Apply the config file rule only to Prettier config files ([73b4cc8](https://github.com/x2od/prettier-config/commit/73b4cc8f85855434f4a00b4bd539ad2c2367e8cb))
+* **config:** Keep Visualforce merge fields intact ([#134](https://github.com/x2od/prettier-config/issues/134)) ([73b4cc8](https://github.com/x2od/prettier-config/commit/73b4cc8f85855434f4a00b4bd539ad2c2367e8cb))
+* **plugins:** Add an entry that finds the plugins with pnpm ([73b4cc8](https://github.com/x2od/prettier-config/commit/73b4cc8f85855434f4a00b4bd539ad2c2367e8cb))
+* **prettier:** Require Prettier 3.6.0 or later ([73b4cc8](https://github.com/x2od/prettier-config/commit/73b4cc8f85855434f4a00b4bd539ad2c2367e8cb))
+
+
+### ✅ Tests
+
+* Idempotence` pass. ([f957270](https://github.com/x2od/prettier-config/commit/f9572709a567cd2a6fc0ea583e5c8f4e53a46255))
+
+
+### 👷 Continuous Integration
+
+* **format-check:** Combine the two formatting-check workflows ([#136](https://github.com/x2od/prettier-config/issues/136)) ([f957270](https://github.com/x2od/prettier-config/commit/f9572709a567cd2a6fc0ea583e5c8f4e53a46255))
+* **format-check:** Test every pull request for format changes ([73b4cc8](https://github.com/x2od/prettier-config/commit/73b4cc8f85855434f4a00b4bd539ad2c2367e8cb))
+* **prettier:** Rename the verify job to prettier-verify ([fdd8c42](https://github.com/x2od/prettier-config/commit/fdd8c42ff8d3dde8631301023defff1a033c5101))
+* **release-please:** Keep a new run from cancelling a package upload ([73b4cc8](https://github.com/x2od/prettier-config/commit/73b4cc8f85855434f4a00b4bd539ad2c2367e8cb))
+
 ## [0.8.0](https://github.com/x2od/prettier-config/compare/v0.7.0...v0.8.0) (2026-12-26)
 
 
