@@ -78,7 +78,7 @@ This config includes sensible defaults optimized for Salesforce development and 
 - `.{cmp,component,page,app,auradoc,design,evt,intf,tokens}` — Aura bundle files and Visualforce pages/components
   - Aura bundle files under `**/aura/**` use printWidth 80. Visualforce pages and components keep printWidth 180.
   - `.{auradoc,design,evt,intf,tokens}` also use whitespace-insensitive formatting, because these files never render as a page. Components, pages and apps keep Prettier's default whitespace handling, so inline text such as `Hello <b>{!name}</b>,` never gains a visible space.
-  - Visualforce pages and components keep the CSS, JavaScript, and event handlers inside them as written. Formatting them can split a merge field such as `{!remoteCall}`, which then stops working.
+  - Visualforce pages and components keep the CSS, JavaScript, and event handlers inside them as written. Formatting can break a merge field that stands alone, such as `{!remoteCall};`. To format them in your project, see [Formatting CSS and JavaScript in Visualforce](#formatting-css-and-javascript-in-visualforce).
 - `.{cls,trigger}` — Apex classes and triggers (tabs; triggers use printWidth: 200)
 - `*.apex` — Anonymous Apex (tabs)
 - `*.xml` — XML; Salesforce metadata (`*-meta.xml`) and manifests (`manifest/*.xml`, `package.xml`, `destructiveChanges*.xml`) use 4-space indentation to match Salesforce output
@@ -284,6 +284,54 @@ export default config;
 ```
 
 Note that additional plugins must be added as devDependencies in the project (for example, `npm install --save-dev prettier-plugin-toml`).
+
+## Formatting CSS and JavaScript in Visualforce
+
+You can use CSS and JavaScript in Visualforce pages and components with this config. Prettier keeps them as you wrote them, and only moves each block to match the indentation around it.
+
+The config does this because Prettier can read a merge field that stands alone as JavaScript. It then changes `{!remoteCall};` to `{ !remoteCall; }`, and the page stops working. Prettier shows no error.
+
+To format CSS and JavaScript in your project, turn the option on:
+
+<!-- prettier-ignore -->
+```javascript
+// .prettierrc.mjs or prettier.config.mjs
+import x2odPrettierConfig from '@x2od/prettier-config' with { type: 'json' };
+
+/**
+ * @see https://prettier.io/docs/configuration
+ * @type {import("prettier").Config}
+ */
+export default {
+  ...x2odPrettierConfig,
+  overrides: [
+    ...x2odPrettierConfig.overrides,
+    {
+      files: '*.{page,component}',
+      options: {
+        embeddedLanguageFormatting: 'auto'
+      }
+    }
+  ]
+};
+```
+
+> [!WARNING]
+> Before you format, protect each merge field that stands alone. Put `<!-- prettier-ignore -->` before the `<script>` block, or before the element that has the event handler. Then review the changes before you commit them.
+
+<!-- prettier-ignore -->
+```html
+<!-- prettier-ignore -->
+<script>
+  {!remoteCall};
+</script>
+
+<!-- prettier-ignore -->
+<input type="button" value="Run" onclick="{!jsCall}" />
+```
+
+- **A block that does not change can still be at risk.** One line that is not valid JavaScript makes Prettier leave the whole block. When you correct that line, Prettier formats the block.
+- **Quotes can change.** Prettier can change `'{!Account.Name}'` to `"{!Account.Name}"`. A value that contains `"` then breaks the script, so use `JSENCODE` for record values.
 
 ## Configuration Considerations
 
