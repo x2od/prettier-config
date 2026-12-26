@@ -227,8 +227,9 @@
     }
   ],
   "plugins": [
-    "prettier-plugin-apex",
     "@prettier/plugin-xml",
+    "prettier-plugin-apex",
+    "prettier-plugin-ignored",
     "prettier-plugin-organize-attributes",
     "prettier-plugin-pkg",
     "prettier-plugin-sh"

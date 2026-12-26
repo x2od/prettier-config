@@ -99,13 +99,10 @@ This config includes sensible defaults optimized for Salesforce development and 
 
 - `prettier-plugin-apex` — Apex language support
 - `@prettier/plugin-xml` — XML formatting
+- `prettier-plugin-ignored` — [Ignores files from the Prettier config](#ignoring-files-in-the-prettier-config)
 - `prettier-plugin-organize-attributes` — HTML attribute organization
 - `prettier-plugin-pkg` — `package.json` field sorting
 - `prettier-plugin-sh` — Shell / Bash script formatting
-
-**Installed, but not enabled:**
-
-- `prettier-plugin-ignored` — [Ignores files from the Prettier config](#ignoring-files-in-the-prettier-config)
 
 ## Recommended `.prettierignore`
 
@@ -130,15 +127,12 @@ node_modules/
 
 ## Ignoring Files in the Prettier Config
 
-Many projects can share one Prettier config, but they cannot share a `.prettierignore` file. This package installs [`prettier-plugin-ignored`](https://github.com/tobysmith568/prettier-plugin-ignored), so that you can name ignored files in the config instead. The plugin adds a parser named `ignored`, which returns a file as it is.
+Many projects can share one Prettier config, but they cannot share a `.prettierignore` file. This config includes [`prettier-plugin-ignored`](https://github.com/tobysmith568/prettier-plugin-ignored), so that you can name ignored files in the config instead. The plugin adds a parser named `ignored`, which returns a file as it is.
 
 > [!WARNING]
 > Use this parser only for text files. Prettier still reads each file as text and can write it back. A wide pattern such as `**/staticresources/**` also matches images and ZIP files, and `prettier --write` can damage them. Keep those folders in `.prettierignore`.
 
-The config does not enable the plugin, so you must do two things:
-
-1. Add `prettier-plugin-ignored` to `plugins`.
-2. Add an override that sets `parser: 'ignored'` for the files that Prettier must not format.
+The config does not ignore any file by itself. To ignore files, add an override that sets `parser: 'ignored'` for them:
 
 <!-- prettier-ignore -->
 ```javascript
@@ -151,7 +145,6 @@ import x2odPrettierConfig from '@x2od/prettier-config' with { type: 'json' };
  */
 export default {
   ...x2odPrettierConfig,
-  plugins: [...x2odPrettierConfig.plugins, 'prettier-plugin-ignored'],
   overrides: [
     ...x2odPrettierConfig.overrides,
     {
@@ -167,7 +160,7 @@ export default {
 Put your override after `...x2odPrettierConfig.overrides`. When two overrides match a file, the later one wins.
 
 - **Line endings:** Prettier changes CRLF line endings to LF before the plugin gets the file. The rest of the file stays the same.
-- **pnpm and other installs that do not hoist:** install the plugin in your project too, with `pnpm add --save-dev prettier-plugin-ignored`.
+- **pnpm and other installs that do not hoist:** extend the [`resolved.mjs` entry](#if-prettier-cannot-find-the-plugins) instead. It resolves this plugin from this package.
 
 ## Upgrading to 0.5.0
 
