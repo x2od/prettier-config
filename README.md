@@ -5,7 +5,7 @@
 ## Installation
 
 ```bash
-npm install --save-dev @x2od/prettier-config
+npm install --save-dev prettier @x2od/prettier-config
 ```
 
 This config needs Prettier 3.6.0 or later. With an older version, npm stops the install with `ERESOLVE`.
@@ -30,14 +30,14 @@ Prettier supports multiple ways to reference this config in a project. Choose on
 "@x2od/prettier-config"
 ```
 
-**Via `prettier.config.js` or `.prettierrc.js`:**
+**Via `prettier.config.cjs` or `.prettierrc.cjs`:**
 
 <!-- prettier-ignore -->
 ```js
 module.exports = '@x2od/prettier-config';
 ```
 
-**Via `prettier.config.mjs`, or `.prettierrc.mjs`:**
+**Via `prettier.config.mjs` or `.prettierrc.mjs`:**
 
 <!-- prettier-ignore -->
 ```js
@@ -71,7 +71,13 @@ This config includes sensible defaults optimized for Salesforce development and 
 - **trailingComma**: "none"
 - **bracketSpacing**: true
 - **bracketSameLine**: true
+- **singleAttributePerLine**: false
+- **experimentalTernaries**: true
+- **embeddedLanguageFormatting**: "auto"
 - **endOfLine**: "lf"
+- **apexInsertFinalNewline**: false
+- **xmlSelfClosingSpace**: true
+- **xmlWhitespaceSensitivity**: "preserve"
 
 **File-specific overrides** are included for the files below. A setting that a line does not name comes from the base settings.
 
@@ -83,7 +89,7 @@ This config includes sensible defaults optimized for Salesforce development and 
 - `*.{cls,trigger}` — Apex classes and triggers (tabs, single quotes; triggers use printWidth 200)
 - `*.apex` — Anonymous Apex (tabs, single quotes)
 - `*.xml` — XML (tabs, printWidth 120)
-  - `*-meta.xml`, `manifest/*.xml`, `package.xml`, `destructiveChanges*.xml` — Salesforce metadata and manifests (4 spaces, to match Salesforce output; printWidth 180)
+  - `*-meta.xml`, `**/manifest/*.xml`, `manifest*.xml`, `package*.xml`, `destructiveChanges*.xml` — Salesforce metadata and manifests (4 spaces, to match Salesforce output; printWidth 180)
 - `*.{yml,yaml}` — YAML files. The override states the Prettier defaults explicitly, so YAML formatting does not change if the global options change: `bracketSpacing: true`, `endOfLine: "lf"`, `printWidth: 80`, `proseWrap: "preserve"`, `quoteProps: "as-needed"`, `semi: true`, `singleQuote: false`, `tabWidth: 2`, `useTabs: false`
 - `*.{json,json5,jsonc}` — JSON, JSON5, and JSONC files (spaces, printWidth 80)
   - `release*.json` — printWidth 140
@@ -94,7 +100,13 @@ This config includes sensible defaults optimized for Salesforce development and 
 - `*.md` — Markdown (spaces)
 - `doc*/**/*.html` — HTML in a top folder whose name starts with `doc` (tabs, printWidth 150, Code Guide attribute order)
 - `**/lwc/**/*.html` — LWC templates, with the `lwc` parser (tabs, printWidth 120)
-- `*.sh` — Shell scripts (spaces, `indent: 2`, via `prettier-plugin-sh`)
+- `*.{sh,bash,zsh,bats}`, `.bash*`, `.zsh*`, `.profile`, `.envrc` — Shell scripts (spaces, `indent: 2`, via `prettier-plugin-sh`)
+- `.env`, `.env.*`, `*.env`, `*.properties` — Not formatted. `prettier-plugin-sh` reads these files as shell scripts and can change their values, so the config uses the [`ignored` parser](#ignoring-files-in-the-prettier-config) for them.
+
+**Other files:** the plugins also format the files below. They use the base settings.
+
+- `*.svg` and other XML types, such as `*.xsd` and `*.plist` — via `@prettier/plugin-xml`
+- `Dockerfile`, `.gitignore` and similar ignore files, `.gitattributes`, `CODEOWNERS`, and shell scripts with no extension — via `prettier-plugin-sh`
 
 > [!NOTE]
 > Standalone SOQL files (`*.soql`) are not formatted. No Prettier plugin parses bare SOQL, so add them to your `.prettierignore` (see below), or [ignore them in your Prettier config](#ignoring-files-in-the-prettier-config).
@@ -136,7 +148,7 @@ Many projects can share one Prettier config, but they cannot share a `.prettieri
 > [!WARNING]
 > Use this parser only for text files. Prettier still reads each file as text and can write it back. A wide pattern such as `**/staticresources/**` also matches images and ZIP files, and `prettier --write` can damage them. Keep those folders in `.prettierignore`.
 
-The config does not ignore any file by itself. To ignore files, add an override that sets `parser: 'ignored'` for them:
+The config uses this parser for `.env` and `.properties` files only. To ignore other files, add an override that sets `parser: 'ignored'` for them:
 
 <!-- prettier-ignore -->
 ```javascript
@@ -182,22 +194,19 @@ A new version of this package can change the format of many files. To keep that 
 
 ## Extending Shared Configurations
 
-While this configuration is designed to be used as-is, you can extend it if your project requires custom overrides. Prettier does not offer an "extends" mechanism like ESLint.
+You can use this configuration as it is, or extend it for your project. Prettier has no `extends` option like ESLint, so import the config in a JavaScript config file and export your changes. For all the config file names that Prettier accepts, see [Configuration File](https://prettier.io/docs/configuration) in the Prettier documentation.
 
-Prettier uses [cosmiconfig](https://github.com/davidtheclark/cosmiconfig) for
-configuration file support. This means you can configure prettier via:
+When you extend the config:
 
-- A `.prettierrc` file, written in YAML or JSON, with optional extensions: `.yaml/.yml/.json`.
-- A `prettier.config.js`, `.prettierrc.js`,`prettier.config.mjs`, or `.prettierrc.mjs` file that exports an object.
-- A `"prettier"` key in your `package.json` file.
+- Spread `...x2odPrettierConfig.overrides` and `...x2odPrettierConfig.plugins`. A key that you set replaces the package's value.
+- Install each plugin that you add as a devDependency in your project, for example `npm install --save-dev prettier-plugin-toml`.
+- Use 1 pattern with braces for similar extensions, such as `*.{yaml,yml}`. Use an array when 1 pattern cannot match all the files, such as `["**/pmd/*.xml", "ruleset.xml", "pmd*.xml"]`.
 
-To extend the configuration, import/require it in a JavaScript config file and export your modifications:
-
-**With CommonJS (`.js`):**
+**With CommonJS (`.cjs`):**
 
 <!-- prettier-ignore -->
 ```javascript
-// prettier.config.js or .prettierrc.js
+// prettier.config.cjs or .prettierrc.cjs
 const x2odPrettierConfig = require('@x2od/prettier-config');
 
 /**
@@ -224,7 +233,7 @@ If you only need to change top-level options, you can inline the `require()` cal
 
 <!-- prettier-ignore -->
 ```javascript
-// prettier.config.js
+// prettier.config.cjs
 /**
  * @see https://prettier.io/docs/configuration
  * @type {import("prettier").Config}
@@ -242,10 +251,9 @@ module.exports = {
 
 <!-- prettier-ignore -->
 ```javascript
-// .prettierrc.mjs or prettier.config.mjs ESM
+// .prettierrc.mjs or prettier.config.mjs
 import x2odPrettierConfig from '@x2od/prettier-config' with { type: 'json' };
-// The json type specification is because this package has a JSON configuration file.
-// If your package exports javascript, you will not need this.
+// The type attribute is necessary because the main entry of this package is a JSON file.
 
 /**
  * @see https://prettier.io/docs/configuration
@@ -269,8 +277,6 @@ const config = {
 
 export default config;
 ```
-
-Note that additional plugins must be added as devDependencies in the project (for example, `npm install --save-dev prettier-plugin-toml`).
 
 ## Formatting CSS and JavaScript in Visualforce
 
@@ -320,23 +326,15 @@ export default {
 - **A block that does not change can still be at risk.** One line that is not valid JavaScript makes Prettier leave the whole block. When you correct that line, Prettier formats the block.
 - **Quotes can change.** Prettier can change `'{!Account.Name}'` to `"{!Account.Name}"`. A value that contains `"` then breaks the script, so use `JSENCODE` for record values.
 
-## Configuration Considerations
+### Long merge fields in page text
 
-When adding overrides, prefer a single string pattern with curly-brace alternation for extensions that share a stem:
+Prettier reads a merge field in page text as words, so it can put a line break inside a long one, even inside a quoted string. This applies to Visualforce and to Aura components, which use printWidth 80. To keep a long merge field on 1 line, put `<!-- prettier-ignore -->` before the element that contains it:
 
 <!-- prettier-ignore -->
-```json
-{
-  "files": "*.{yaml,yml}",
-  "options": {
-    "singleQuote": true
-  }
-}
+```html
+<!-- prettier-ignore -->
+<p>{!IF(LEN(Account.Name) > 10, "A long label that must stay on 1 line", "Another long label")}</p>
 ```
-
-`files` also accepts an array of patterns, which is the right choice when the globs can't be expressed as one alternation (e.g. `["**/pmd/*.xml", "ruleset.xml", "pmd*.xml"]`).
-
-When extending sections like `overrides` and `plugins`, be sure to spread the original config's values (`...x2odPrettierConfig.overrides` and `...x2odPrettierConfig.plugins`) to preserve them. If adding plugins, install them as local devDependencies.
 
 ## Testing the Configuration
 

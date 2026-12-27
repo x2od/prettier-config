@@ -109,8 +109,9 @@
     {
       "files": [
         "*-meta.xml",
-        "manifest/*.xml",
-        "package.xml",
+        "**/manifest/*.xml",
+        "manifest*.xml",
+        "package*.xml",
         "destructiveChanges*.xml"
       ],
       "options": {
@@ -214,7 +215,13 @@
       }
     },
     {
-      "files": "*.sh",
+      "files": [
+        "*.{sh,bash,zsh,bats}",
+        ".bash*",
+        ".zsh*",
+        ".profile",
+        ".envrc"
+      ],
       "options": {
         "functionNextLine": false,
         "indent": 2,
@@ -223,6 +230,12 @@
         "spaceRedirects": true,
         "switchCaseIndent": true,
         "useTabs": false
+      }
+    },
+    {
+      "files": [".env", ".env.*", "*.env", "*.properties"],
+      "options": {
+        "parser": "ignored"
       }
     }
   ],
