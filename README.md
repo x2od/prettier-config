@@ -73,23 +73,27 @@ This config includes sensible defaults optimized for Salesforce development and 
 - **bracketSameLine**: true
 - **endOfLine**: "lf"
 
-**File-specific overrides** are included for:
+**File-specific overrides** are included for the files below. A setting that a line does not name comes from the base settings.
 
-- `.{cmp,component,page,app,auradoc,design,evt,intf,tokens}` — Aura bundle files and Visualforce pages/components
-  - Aura bundle files under `**/aura/**` use printWidth 80. Visualforce pages and components keep printWidth 180.
-  - `.{auradoc,design,evt,intf,tokens}` also use whitespace-insensitive formatting, because these files never render as a page. Components, pages and apps keep Prettier's default whitespace handling, so inline text such as `Hello <b>{!name}</b>,` never gains a visible space.
-  - Visualforce pages and components keep the CSS, JavaScript, and event handlers inside them as written. Formatting can break a merge field that stands alone, such as `{!remoteCall};`. To format them in your project, see [Formatting CSS and JavaScript in Visualforce](#formatting-css-and-javascript-in-visualforce).
-- `.{cls,trigger}` — Apex classes and triggers (tabs; triggers use printWidth: 200)
-- `*.apex` — Anonymous Apex (tabs)
-- `*.xml` — XML; Salesforce metadata (`*-meta.xml`) and manifests (`manifest/*.xml`, `package.xml`, `destructiveChanges*.xml`) use 4-space indentation to match Salesforce output
-- `.{yml,yaml}` — YAML files. The override states the Prettier defaults explicitly, so YAML formatting does not change if the global options change: `bracketSpacing: true`, `endOfLine: "lf"`, `printWidth: 80`, `proseWrap: "preserve"`, `quoteProps: "as-needed"`, `semi: true`, `singleQuote: false`, `tabWidth: 2`, `useTabs: false`
-- `*.json` — JSON files (printWidth: 80)
-- `*.json5` — JSON5 files, formatted with the `json5` parser (printWidth: 80)
-- `package.json` — `json-stringify` parser (printWidth: 80); fields are sorted by `prettier-plugin-pkg`
-- `*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}` — JavaScript and TypeScript use single quotes
-- `.prettierrc*` and `prettier.config.{js,cjs,mjs,ts}` — Prettier config files (printWidth: 80). JavaScript config files use the JavaScript quotes and tabs.
-- `*.md` — Markdown (spaces, not tabs)
-- `.html` — HTML files: `doc*` with custom attribute grouping; LWC templates with the `lwc` parser
+- `*.{cmp,component,page,app,auradoc,design,evt,intf,tokens}` — Aura bundle files, and Visualforce pages and components
+  - `**/aura/**` — Aura bundle files use printWidth 80. Visualforce pages and components keep printWidth 180.
+  - `**/aura/**/*.{auradoc,design,evt,intf,tokens}` — These files also use spaces and whitespace-insensitive formatting, because they never render as a page. Components, pages, and apps keep Prettier's default whitespace handling, so inline text such as `Hello <b>{!name}</b>,` never gains a visible space.
+  - `**/aura/**/*.{cmp,app}` — Aura components and apps keep the CSS, JavaScript, and event handlers inside them as written.
+  - `*.{page,component}` — Visualforce pages and components also keep the CSS, JavaScript, and event handlers inside them as written. Formatting can break a merge field that stands alone, such as `{!remoteCall};`. To format them in your project, see [Formatting CSS and JavaScript in Visualforce](#formatting-css-and-javascript-in-visualforce).
+- `*.{cls,trigger}` — Apex classes and triggers (tabs, single quotes; triggers use printWidth 200)
+- `*.apex` — Anonymous Apex (tabs, single quotes)
+- `*.xml` — XML (tabs, printWidth 120)
+  - `*-meta.xml`, `manifest/*.xml`, `package.xml`, `destructiveChanges*.xml` — Salesforce metadata and manifests (4 spaces, to match Salesforce output; printWidth 180)
+- `*.{yml,yaml}` — YAML files. The override states the Prettier defaults explicitly, so YAML formatting does not change if the global options change: `bracketSpacing: true`, `endOfLine: "lf"`, `printWidth: 80`, `proseWrap: "preserve"`, `quoteProps: "as-needed"`, `semi: true`, `singleQuote: false`, `tabWidth: 2`, `useTabs: false`
+- `*.{json,json5,jsonc}` — JSON, JSON5, and JSONC files (spaces, printWidth 80)
+  - `release*.json` — printWidth 140
+- `package.json` — `json-stringify` parser (spaces, printWidth 80); `prettier-plugin-pkg` sorts the fields
+- `*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}` — JavaScript and TypeScript (tabs, single quotes)
+- `.prettierrc*` and `prettier.config.{js,cjs,mjs,ts}` — Prettier config files (printWidth 80). JavaScript config files use the JavaScript quotes and tabs. Other config files use spaces.
+- `*.css` — CSS (tabs, double quotes)
+- `*.md` — Markdown (spaces)
+- `doc*/**/*.html` — HTML in a top folder whose name starts with `doc` (tabs, printWidth 150, Code Guide attribute order)
+- `**/lwc/**/*.html` — LWC templates, with the `lwc` parser (tabs, printWidth 120)
 - `*.sh` — Shell scripts (spaces, `indent: 2`, via `prettier-plugin-sh`)
 
 > [!NOTE]
@@ -162,32 +166,15 @@ Put your override after `...x2odPrettierConfig.overrides`. When two overrides ma
 - **Line endings:** Prettier changes CRLF line endings to LF before the plugin gets the file. The rest of the file stays the same.
 - **pnpm and other installs that do not hoist:** extend the [`resolved.mjs` entry](#if-prettier-cannot-find-the-plugins) instead. It resolves this plugin from this package.
 
-## Upgrading to 0.5.0
+## Keeping a Reformat Out of `git blame`
 
-Version 0.5.0 changes the formatting output for these files. The first `prettier --write` after upgrading reformats them:
-
-- **JSON5** (`*.json5`) uses the `jsonc` parser instead of `json5`.
-- **Aura bundle markup** (`**/aura/**/*.{cmp,app,auradoc,design,evt,intf,tokens}`) uses printWidth 80 instead of 180. Visualforce pages and components keep 180.
-- **package.json** uses printWidth 80 instead of 180.
-
-Follow the same steps as in [Upgrading to 0.2.0](#upgrading-to-020) to keep this reformat out of `git blame`.
-
-## Upgrading to 0.2.0
-
-The first `prettier --write` after upgrading to 0.2.0 will reformat many files in your project:
-
-- **Apex** (`*.cls`, `*.trigger`, `*.apex`) switches from spaces to tabs, so every Apex file changes.
-- **Aura bundle files** (`*.app`, `*.auradoc`, `*.design`, `*.evt`, `*.intf`, `*.tokens`) are formatted for the first time. Apps use Prettier's default whitespace handling, like components; the other five use whitespace-insensitive formatting, which nests one tag per line.
-- **Manifests** (`manifest/*.xml`, `package.xml`, `destructiveChanges*.xml`) switch from tabs to 4-space indentation, matching Salesforce metadata files.
-- **SOQL files** (`*.soql`) are no longer matched by any override. Add `*.soql` to your `.prettierignore` (see above), or `prettier --check` will report errors for them.
-
-To keep this reformat out of `git blame`:
+A new version of this package can change the format of many files. To keep that change out of `git blame`:
 
 1. Upgrade the package, run `prettier --write .`, and commit the result on its own, with no other changes.
-2. Add that commit's full SHA to a `.git-blame-ignore-revs` file in the repository root:
+2. Add the full SHA of that commit to a `.git-blame-ignore-revs` file in the repository root:
 
    ```text
-   # Reformat for @x2od/prettier-config 0.2.0
+   # Reformat for a new version of @x2od/prettier-config
    <full commit SHA>
    ```
 
