@@ -29,6 +29,7 @@
     "prettier:verify": "prettier --list-different .",
     "prune": "git checkout main && git branch --merged | grep -v '^\\*\\|main' | xargs -r git branch -d",
     "renovate:validate": "RENOVATE_X_IGNORE_RE2=true npx --yes --package renovate -- renovate-config-validator",
+    "test": "npm run test:format && npm run test:idempotence && npm run test:resolved",
     "test:format": "./scripts/check-format.sh",
     "test:format:update": "./scripts/check-format.sh --update",
     "test:idempotence": "node scripts/check-idempotence.js",
