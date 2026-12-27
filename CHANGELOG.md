@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.9.1](https://github.com/x2od/prettier-config/compare/v0.9.0...v0.9.1) (2026-12-27)
+
+
+### 🐛 Bug Fixes
+
+* **husky:** Lint commit messages with the current rules ([ec42f29](https://github.com/x2od/prettier-config/commit/ec42f2939502665ea90be82933195f28823e64f5))
+* **husky:** Skip lint-staged when it is not installed ([ec42f29](https://github.com/x2od/prettier-config/commit/ec42f2939502665ea90be82933195f28823e64f5))
+* **scripts:** Run renovate:validate without a change to package.json ([#142](https://github.com/x2od/prettier-config/issues/142)) ([ec42f29](https://github.com/x2od/prettier-config/commit/ec42f2939502665ea90be82933195f28823e64f5))
+
+
+### ✅ Tests
+
+* **resolved:** Load each plugin through the resolved.mjs entry ([ec42f29](https://github.com/x2od/prettier-config/commit/ec42f2939502665ea90be82933195f28823e64f5))
+* **scripts:** Add a test script that runs all the tests ([ec42f29](https://github.com/x2od/prettier-config/commit/ec42f2939502665ea90be82933195f28823e64f5))
+
+
+### 🔧 Miscellaneous Chores
+
+* **scripts:** Remove the minor and patch version scripts ([ec42f29](https://github.com/x2od/prettier-config/commit/ec42f2939502665ea90be82933195f28823e64f5))
+
 ## [0.9.0](https://github.com/x2od/prettier-config/compare/v0.8.1...v0.9.0) (2026-12-27)
 
 
