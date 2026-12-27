@@ -6,5 +6,6 @@
   "editor.tabSize": 2,
   "files.associations": {
     "*.json5": "json5"
-  }
+  },
+  "better-comments.strict": true
 }

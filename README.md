@@ -73,32 +73,37 @@ This config includes sensible defaults optimized for Salesforce development and 
 - **bracketSameLine**: true
 - **endOfLine**: "lf"
 
-**File-specific overrides** are included for:
+**File-specific overrides** are included for the files below. A setting that a line does not name comes from the base settings.
 
-- `.{cmp,component,page,app,auradoc,design,evt,intf,tokens}` — Aura bundle files and Visualforce pages/components
-  - Aura bundle files under `**/aura/**` use printWidth 80. Visualforce pages and components keep printWidth 180.
-  - `.{auradoc,design,evt,intf,tokens}` also use whitespace-insensitive formatting, because these files never render as a page. Components, pages and apps keep Prettier's default whitespace handling, so inline text such as `Hello <b>{!name}</b>,` never gains a visible space.
-  - Visualforce pages and components keep the CSS, JavaScript, and event handlers inside them as written. Formatting them can split a merge field such as `{!remoteCall}`, which then stops working.
-- `.{cls,trigger}` — Apex classes and triggers (tabs; triggers use printWidth: 200)
-- `*.apex` — Anonymous Apex (tabs)
-- `*.xml` — XML; Salesforce metadata (`*-meta.xml`) and manifests (`manifest/*.xml`, `package.xml`, `destructiveChanges*.xml`) use 4-space indentation to match Salesforce output
-- `.{yml,yaml}` — YAML files. The override states the Prettier defaults explicitly, so YAML formatting does not change if the global options change: `bracketSpacing: true`, `endOfLine: "lf"`, `printWidth: 80`, `proseWrap: "preserve"`, `quoteProps: "as-needed"`, `semi: true`, `singleQuote: false`, `tabWidth: 2`, `useTabs: false`
-- `*.json` — JSON files (printWidth: 80)
-- `*.json5` — JSON5 files, formatted with the `json5` parser (printWidth: 80)
-- `package.json` — `json-stringify` parser (printWidth: 80); fields are sorted by `prettier-plugin-pkg`
-- `*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}` — JavaScript and TypeScript use single quotes
-- `.prettierrc*` and `prettier.config.{js,cjs,mjs,ts}` — Prettier config files (printWidth: 80). JavaScript config files use the JavaScript quotes and tabs.
-- `*.md` — Markdown (spaces, not tabs)
-- `.html` — HTML files: `doc*` with custom attribute grouping; LWC templates with the `lwc` parser
+- `*.{cmp,component,page,app,auradoc,design,evt,intf,tokens}` — Aura bundle files, and Visualforce pages and components
+  - `**/aura/**` — Aura bundle files use printWidth 80. Visualforce pages and components keep printWidth 180.
+  - `**/aura/**/*.{auradoc,design,evt,intf,tokens}` — These files also use spaces and whitespace-insensitive formatting, because they never render as a page. Components, pages, and apps keep Prettier's default whitespace handling, so inline text such as `Hello <b>{!name}</b>,` never gains a visible space.
+  - `**/aura/**/*.{cmp,app}` — Aura components and apps keep the CSS, JavaScript, and event handlers inside them as written.
+  - `*.{page,component}` — Visualforce pages and components also keep the CSS, JavaScript, and event handlers inside them as written. Formatting can break a merge field that stands alone, such as `{!remoteCall};`. To format them in your project, see [Formatting CSS and JavaScript in Visualforce](#formatting-css-and-javascript-in-visualforce).
+- `*.{cls,trigger}` — Apex classes and triggers (tabs, single quotes; triggers use printWidth 200)
+- `*.apex` — Anonymous Apex (tabs, single quotes)
+- `*.xml` — XML (tabs, printWidth 120)
+  - `*-meta.xml`, `manifest/*.xml`, `package.xml`, `destructiveChanges*.xml` — Salesforce metadata and manifests (4 spaces, to match Salesforce output; printWidth 180)
+- `*.{yml,yaml}` — YAML files. The override states the Prettier defaults explicitly, so YAML formatting does not change if the global options change: `bracketSpacing: true`, `endOfLine: "lf"`, `printWidth: 80`, `proseWrap: "preserve"`, `quoteProps: "as-needed"`, `semi: true`, `singleQuote: false`, `tabWidth: 2`, `useTabs: false`
+- `*.{json,json5,jsonc}` — JSON, JSON5, and JSONC files (spaces, printWidth 80)
+  - `release*.json` — printWidth 140
+- `package.json` — `json-stringify` parser (spaces, printWidth 80); `prettier-plugin-pkg` sorts the fields
+- `*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}` — JavaScript and TypeScript (tabs, single quotes)
+- `.prettierrc*` and `prettier.config.{js,cjs,mjs,ts}` — Prettier config files (printWidth 80). JavaScript config files use the JavaScript quotes and tabs. Other config files use spaces.
+- `*.css` — CSS (tabs, double quotes)
+- `*.md` — Markdown (spaces)
+- `doc*/**/*.html` — HTML in a top folder whose name starts with `doc` (tabs, printWidth 150, Code Guide attribute order)
+- `**/lwc/**/*.html` — LWC templates, with the `lwc` parser (tabs, printWidth 120)
 - `*.sh` — Shell scripts (spaces, `indent: 2`, via `prettier-plugin-sh`)
 
 > [!NOTE]
-> Standalone SOQL files (`*.soql`) are not formatted. No Prettier plugin parses bare SOQL, so add them to your `.prettierignore` (see below).
+> Standalone SOQL files (`*.soql`) are not formatted. No Prettier plugin parses bare SOQL, so add them to your `.prettierignore` (see below), or [ignore them in your Prettier config](#ignoring-files-in-the-prettier-config).
 
 **Plugins:**
 
 - `prettier-plugin-apex` — Apex language support
 - `@prettier/plugin-xml` — XML formatting
+- `prettier-plugin-ignored` — [Ignores files from the Prettier config](#ignoring-files-in-the-prettier-config)
 - `prettier-plugin-organize-attributes` — HTML attribute organization
 - `prettier-plugin-pkg` — `package.json` field sorting
 - `prettier-plugin-sh` — Shell / Bash script formatting
@@ -124,32 +129,52 @@ coverage/
 node_modules/
 ```
 
-## Upgrading to 0.5.0
+## Ignoring Files in the Prettier Config
 
-Version 0.5.0 changes the formatting output for these files. The first `prettier --write` after upgrading reformats them:
+Many projects can share one Prettier config, but they cannot share a `.prettierignore` file. This config includes [`prettier-plugin-ignored`](https://github.com/tobysmith568/prettier-plugin-ignored), so that you can name ignored files in the config instead. The plugin adds a parser named `ignored`, which returns a file as it is.
 
-- **JSON5** (`*.json5`) uses the `jsonc` parser instead of `json5`.
-- **Aura bundle markup** (`**/aura/**/*.{cmp,app,auradoc,design,evt,intf,tokens}`) uses printWidth 80 instead of 180. Visualforce pages and components keep 180.
-- **package.json** uses printWidth 80 instead of 180.
+> [!WARNING]
+> Use this parser only for text files. Prettier still reads each file as text and can write it back. A wide pattern such as `**/staticresources/**` also matches images and ZIP files, and `prettier --write` can damage them. Keep those folders in `.prettierignore`.
 
-Follow the same steps as in [Upgrading to 0.2.0](#upgrading-to-020) to keep this reformat out of `git blame`.
+The config does not ignore any file by itself. To ignore files, add an override that sets `parser: 'ignored'` for them:
 
-## Upgrading to 0.2.0
+<!-- prettier-ignore -->
+```javascript
+// .prettierrc.mjs or prettier.config.mjs
+import x2odPrettierConfig from '@x2od/prettier-config' with { type: 'json' };
 
-The first `prettier --write` after upgrading to 0.2.0 will reformat many files in your project:
+/**
+ * @see https://prettier.io/docs/configuration
+ * @type {import("prettier").Config}
+ */
+export default {
+  ...x2odPrettierConfig,
+  overrides: [
+    ...x2odPrettierConfig.overrides,
+    {
+      files: ['*.soql', '**/generated/**/*.json'],
+      options: {
+        parser: 'ignored'
+      }
+    }
+  ]
+};
+```
 
-- **Apex** (`*.cls`, `*.trigger`, `*.apex`) switches from spaces to tabs, so every Apex file changes.
-- **Aura bundle files** (`*.app`, `*.auradoc`, `*.design`, `*.evt`, `*.intf`, `*.tokens`) are formatted for the first time. Apps use Prettier's default whitespace handling, like components; the other five use whitespace-insensitive formatting, which nests one tag per line.
-- **Manifests** (`manifest/*.xml`, `package.xml`, `destructiveChanges*.xml`) switch from tabs to 4-space indentation, matching Salesforce metadata files.
-- **SOQL files** (`*.soql`) are no longer matched by any override. Add `*.soql` to your `.prettierignore` (see above), or `prettier --check` will report errors for them.
+Put your override after `...x2odPrettierConfig.overrides`. When two overrides match a file, the later one wins.
 
-To keep this reformat out of `git blame`:
+- **Line endings:** Prettier changes CRLF line endings to LF before the plugin gets the file. The rest of the file stays the same.
+- **pnpm and other installs that do not hoist:** extend the [`resolved.mjs` entry](#if-prettier-cannot-find-the-plugins) instead. It resolves this plugin from this package.
+
+## Keeping a Reformat Out of `git blame`
+
+A new version of this package can change the format of many files. To keep that change out of `git blame`:
 
 1. Upgrade the package, run `prettier --write .`, and commit the result on its own, with no other changes.
-2. Add that commit's full SHA to a `.git-blame-ignore-revs` file in the repository root:
+2. Add the full SHA of that commit to a `.git-blame-ignore-revs` file in the repository root:
 
    ```text
-   # Reformat for @x2od/prettier-config 0.2.0
+   # Reformat for a new version of @x2od/prettier-config
    <full commit SHA>
    ```
 
@@ -246,6 +271,54 @@ export default config;
 ```
 
 Note that additional plugins must be added as devDependencies in the project (for example, `npm install --save-dev prettier-plugin-toml`).
+
+## Formatting CSS and JavaScript in Visualforce
+
+You can use CSS and JavaScript in Visualforce pages and components with this config. Prettier keeps them as you wrote them, and only moves each block to match the indentation around it.
+
+The config does this because Prettier can read a merge field that stands alone as JavaScript. It then changes `{!remoteCall};` to `{ !remoteCall; }`, and the page stops working. Prettier shows no error.
+
+To format CSS and JavaScript in your project, turn the option on:
+
+<!-- prettier-ignore -->
+```javascript
+// .prettierrc.mjs or prettier.config.mjs
+import x2odPrettierConfig from '@x2od/prettier-config' with { type: 'json' };
+
+/**
+ * @see https://prettier.io/docs/configuration
+ * @type {import("prettier").Config}
+ */
+export default {
+  ...x2odPrettierConfig,
+  overrides: [
+    ...x2odPrettierConfig.overrides,
+    {
+      files: '*.{page,component}',
+      options: {
+        embeddedLanguageFormatting: 'auto'
+      }
+    }
+  ]
+};
+```
+
+> [!WARNING]
+> Before you format, protect each merge field that stands alone. Put `<!-- prettier-ignore -->` before the `<script>` block, or before the element that has the event handler. Then review the changes before you commit them.
+
+<!-- prettier-ignore -->
+```html
+<!-- prettier-ignore -->
+<script>
+  {!remoteCall};
+</script>
+
+<!-- prettier-ignore -->
+<input type="button" value="Run" onclick="{!jsCall}" />
+```
+
+- **A block that does not change can still be at risk.** One line that is not valid JavaScript makes Prettier leave the whole block. When you correct that line, Prettier formats the block.
+- **Quotes can change.** Prettier can change `'{!Account.Name}'` to `"{!Account.Name}"`. A value that contains `"` then breaks the script, so use `JSENCODE` for record values.
 
 ## Configuration Considerations
 
