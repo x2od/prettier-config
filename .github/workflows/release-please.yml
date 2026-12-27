@@ -37,6 +37,13 @@ jobs:
       - name: Run Release Please
         id: release
         uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          # An organization secret: a fine-grained personal access token with read and
+          # write access to Contents, Pull requests, and Issues. With it, the checks of
+          # the release pull request start without approval. When the secret is missing,
+          # the default token is used, and the checks wait for approval. When the token
+          # is expired, this step fails.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
 
   # This job installs no dependencies and runs no package scripts, so no other code
   # can use the npm identity.
