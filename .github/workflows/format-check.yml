@@ -48,3 +48,8 @@ jobs:
       - name: Check that a second pass changes nothing
         if: ${{ !cancelled() }}
         run: npm run test:idempotence
+
+      # Fails the job when resolved.mjs cannot load a plugin or formats differently.
+      - name: Check the entry that resolves the plugins
+        if: ${{ !cancelled() }}
+        run: npm run test:resolved
