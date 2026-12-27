@@ -24,16 +24,15 @@
   ],
   "scripts": {
     "lint-staged": "lint-staged",
-    "minor": "npm version minor",
-    "patch": "npm version patch",
     "prepare": "husky",
     "prettier": "prettier --write .",
     "prettier:verify": "prettier --list-different .",
     "prune": "git checkout main && git branch --merged | grep -v '^\\*\\|main' | xargs -r git branch -d",
-    "renovate:validate": "npm install renovate && npx renovate-config-validator && npm uninstall renovate",
+    "renovate:validate": "RENOVATE_X_IGNORE_RE2=true npx --yes --package renovate -- renovate-config-validator",
     "test:format": "./scripts/check-format.sh",
     "test:format:update": "./scripts/check-format.sh --update",
-    "test:idempotence": "node scripts/check-idempotence.js"
+    "test:idempotence": "node scripts/check-idempotence.js",
+    "test:resolved": "node scripts/check-resolved.mjs"
   },
   "peerDependencies": {
     "prettier": ">=3.6.0"

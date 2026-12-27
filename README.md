@@ -344,6 +344,7 @@ The `templates/` folder holds one unformatted sample per file type. The `expecte
 2. Run `npm run test:format`. It copies `templates/` into `test/`, formats `test/` with the current configuration, and compares the result with `expected/`. Any differences are printed.
 3. If the differences are correct, run `npm run test:format:update` to replace `expected/` with the new output. Review the changes before you commit them.
 4. Run `npm run test:idempotence`. It formats each template twice and fails if any file changes on the second pass or has no parser.
+5. Run `npm run test:resolved`. It formats 1 sample for each plugin with the `resolved.mjs` entry, from a folder where the plugin names cannot be found, and compares the result with `expected/`.
 
 To add a sample, put the file in `templates/`, then run `npm run test:format` and review the output. Run `npm run test:format:update` once you accept it.
 

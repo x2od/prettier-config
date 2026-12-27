@@ -1,0 +1,4 @@
+{
+  "packages": { ".": { "changelog-path": "CHANGELOG.md" } },
+  "changelog-sections": [{ "type": "feat", "section": "Features and other visible changes", "hidden": false, "note": "one line" }]
+}
