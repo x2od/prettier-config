@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.9.0](https://github.com/x2od/prettier-config/compare/v0.8.1...v0.9.0) (2026-12-27)
+
+
+### ✨ Features
+
+* **config:** Apply the Salesforce manifest style to more manifests ([526fa58](https://github.com/x2od/prettier-config/commit/526fa58de1564d08602f8f6653dec26887b84be5))
+* **config:** Indent all common shell files with 2 spaces ([526fa58](https://github.com/x2od/prettier-config/commit/526fa58de1564d08602f8f6653dec26887b84be5))
+* **config:** Keep .env and .properties values as written ([#139](https://github.com/x2od/prettier-config/issues/139)) ([526fa58](https://github.com/x2od/prettier-config/commit/526fa58de1564d08602f8f6653dec26887b84be5))
+* **prettier-plugin-ignored:** Enable the plugin to ignore files from a Prettier config ([#137](https://github.com/x2od/prettier-config/issues/137)) ([ffc931a](https://github.com/x2od/prettier-config/commit/ffc931ab27d11445f34260568f04ea6f0ae8d4d3))
+
+
+### 🔧 Miscellaneous Chores
+
+* **renovate:** Open pull requests for all GitHub Actions updates ([49682da](https://github.com/x2od/prettier-config/commit/49682da827156c94eb0ada106f207c2cab7b48fc))
+* **vscode:** Turn on strict mode for Better Comments ([ffc931a](https://github.com/x2od/prettier-config/commit/ffc931ab27d11445f34260568f04ea6f0ae8d4d3))
+
+
+### 📝 Documentation
+
+* **readme:** Correct the install, extend, and file type sections ([526fa58](https://github.com/x2od/prettier-config/commit/526fa58de1564d08602f8f6653dec26887b84be5))
+* **readme:** Correct the override list and remove old upgrade notes ([ffc931a](https://github.com/x2od/prettier-config/commit/ffc931ab27d11445f34260568f04ea6f0ae8d4d3))
+* **visualforce:** Explain how to format embedded CSS and JavaScript ([ffc931a](https://github.com/x2od/prettier-config/commit/ffc931ab27d11445f34260568f04ea6f0ae8d4d3))
+
+
+### 👷 Continuous Integration
+
+* **release-please:** Publish to npm from a separate job with no token ([#140](https://github.com/x2od/prettier-config/issues/140)) ([49682da](https://github.com/x2od/prettier-config/commit/49682da827156c94eb0ada106f207c2cab7b48fc))
+* **release-please:** Start release pull request checks without approval ([#141](https://github.com/x2od/prettier-config/issues/141)) ([4c260cb](https://github.com/x2od/prettier-config/commit/4c260cbe0b162675a79637a3540da0ac355bd495))
+
 ## [0.8.1](https://github.com/x2od/prettier-config/compare/v0.8.0...v0.8.1) (2026-12-26)
 
 
