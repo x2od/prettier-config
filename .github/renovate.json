@@ -17,6 +17,14 @@
       "matchPackageNames": ["/prettier/"],
       "automerge": false,
       "autoApprove": false
+    },
+    {
+      "description": "GitHub Actions: open a pull request for every update, because the release workflow pins each action to a commit SHA. The shared preset allows only major updates.",
+      "matchManagers": ["github-actions"],
+      "enabled": true,
+      "dependencyDashboardApproval": false,
+      "automerge": false,
+      "autoApprove": false
     }
   ],
   "major": {
